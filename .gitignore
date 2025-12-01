@@ -1,55 +1,44 @@
-# Prerequisites
-*.d
+int ldrPin=A0;
+int ldrread;
+int dl=500;
+int orange=3;
+int green=4;
+int buzzer=2;
+void setup() {
+  // put your setup code here, to run once:
+Serial.begin(9600);
+pinMode(ldrPin, INPUT);
+pinMode(green, OUTPUT);
+pinMode(orange, OUTPUT);
+pinMode(buzzer, OUTPUT);
+}
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+void loop() {
+  // put your main code here, to run repeatedly:
 
-# Linker output
-*.ilk
-*.map
-*.exp
+ldrread=analogRead(ldrPin);
+Serial.println(ldrread);
+delay(dl);
 
-# Precompiled Headers
-*.gch
-*.pch
+if(ldrread>=60){
+  digitalWrite(orange, HIGH);
+  digitalWrite(green, LOW);
+  digitalWrite(buzzer, LOW);
+  
+}
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+else{
+  digitalWrite(green, HIGH);
+    digitalWrite(orange, LOW);
+     digitalWrite(buzzer, HIGH);
+}
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
 
-# debug information files
-*.dwo
+
+
+
+
+}
